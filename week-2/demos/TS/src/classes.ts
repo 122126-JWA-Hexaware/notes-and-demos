@@ -100,4 +100,82 @@ Animal.staticVariable = 4
 
 console.log(Animal.staticVariable)
 
-// TODO Finish out OOP Pillars and then we're good to go
+// Inheritance
+// A child class extends or inherits from a parent class
+
+class Cat extends Animal{
+    // Cats are an extension of Animal, it'll have all of the parent functionality and more in this class
+
+    meow(): void {
+        console.log("Meow")
+    }
+
+    // Polymorphism
+    // This means "many forms", takes place through method overloading and overriding
+
+    // Overriding is giving new functionality to a parent method
+    move(feet: number){
+        console.log(`The cat ${this.name} moved a total of ${feet} feet. What a good cat!`)
+    }
+
+    // Overloading
+    // Multiple methods with the same name, but varying number and types of parameters
+    someMethod(a: string): void
+    someMethod(a: number): void
+    someMethod(a: string, b:string): void
+    someMethod(a: string, b:boolean): void
+    someMethod(a: number, b:number, c:number): void
+    // In TS you need a final method signature that provides the implementation for all of the methods as well
+    // as encompassing all of the above signatures
+    someMethod(a: string | number, b ?: string | boolean | number, c ?: number){
+        // Some implementation
+    }
+}
+
+let ginny = new Cat("Ginny", "Orange Tabby Cat")
+
+ginny.meow() // Cat subclass
+ginny.move(100) // Originally comes from Animal parent class
+
+ginny.someMethod("a")
+
+
+// Abstraction
+// Creating an abstract class that cannot be instatiated
+// Good for providing basic functionality that must be extended
+
+abstract class Car{
+    // This is an abstract class, it can provide both abstract and concrete methods
+    // An abstract method is one with no implementation, an extending class must provide it
+
+    abstract drive(): void
+
+    // Concrete (regular) method
+    alarm(): void {
+        console.log("BEEP BEEP BEEP")
+    }
+}
+
+// Implementing classes
+class Jeep extends Car{
+    drive(): void {
+        console.log("Fuel Burns, Pistons turns and the jeep struggles to chug along")
+    }
+}
+
+class Tesla extends Car{
+    drive(): void {
+        console.log("Drains electricity from the battery and the tesla moves forward!")
+    }
+
+    extraMethod(): void{
+
+    }
+}
+
+// vehicle is of type Car using the Jeep Implementation currently
+let vehicle : Car = new Tesla()
+
+vehicle.drive() // Implementation provided by implementing class
+vehicle.alarm() // Concrete method from Car
+

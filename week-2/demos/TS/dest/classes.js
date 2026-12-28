@@ -69,3 +69,50 @@ perry.move(10);
 console.log(Animal.staticVariable);
 Animal.staticVariable = 4;
 console.log(Animal.staticVariable);
+// Inheritance
+// A child class extends or inherits from a parent class
+class Cat extends Animal {
+    // Cats are an extension of Animal, it'll have all of the parent functionality and more in this class
+    meow() {
+        console.log("Meow");
+    }
+    // Polymorphism
+    // This means "many forms", takes place through method overloading and overriding
+    // Overriding is giving new functionality to a parent method
+    move(feet) {
+        console.log(`The cat ${this.name} moved a total of ${feet} feet. What a good cat!`);
+    }
+    // In TS you need a final method signature that provides the implementation for all of the methods as well
+    // as encompassing all of the above signatures
+    someMethod(a, b, c) {
+        // Some implementation
+    }
+}
+let ginny = new Cat("Ginny", "Orange Tabby Cat");
+ginny.meow(); // Cat subclass
+ginny.move(100); // Originally comes from Animal parent class
+ginny.someMethod("a");
+// Abstraction
+// Creating an abstract class that cannot be instatiated
+// Good for providing basic functionality that must be extended
+class Car {
+    // Concrete (regular) method
+    alarm() {
+        console.log("BEEP BEEP BEEP");
+    }
+}
+// Implementing classes
+class Jeep extends Car {
+    drive() {
+        console.log("Fuel Burns, Pistons turns and the jeep struggles to chug along");
+    }
+}
+class Tesla extends Car {
+    drive() {
+        console.log("Drains electricity from the battery and the tesla moves forward!");
+    }
+}
+// vehicle is of type Car using the Jeep Implementation currently
+let vehicle = new Tesla();
+vehicle.drive(); // Implementation provided by implementing class
+vehicle.alarm(); // Concrete method from Car

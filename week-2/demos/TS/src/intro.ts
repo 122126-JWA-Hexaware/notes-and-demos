@@ -212,3 +212,28 @@ if (typeof numberOrString === "number"){
 } else{
     numberOrString
 }
+
+interface sample {
+    a: string
+}
+
+interface sample2 extends sample, Person {
+    test : string
+}
+
+let s2 :sample2 = {
+    test: "",
+    a: "",
+    firstName: "",
+    lastName: "",
+    isMarried: false
+}
+
+class Sample3 implements sample, sample2{
+    test!: string
+    firstName!: string
+    lastName!: string
+    age?: number
+    isMarried!: boolean
+    a!: string
+}
