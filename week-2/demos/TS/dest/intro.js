@@ -130,3 +130,19 @@ let p2 = {
     lastName: "Doe",
     isMarried: false
 };
+// Never
+// Never is an interesting type, it basically represents a value that can NEVER occur
+function neverFunction() {
+    // This function will never complete it will always throw some exception
+    throw new DOMException();
+}
+let numberOrString = 1;
+if (typeof numberOrString === "number") {
+    console.log("number");
+}
+else if (typeof numberOrString === "string") {
+    console.log("string");
+}
+else {
+    numberOrString;
+}
