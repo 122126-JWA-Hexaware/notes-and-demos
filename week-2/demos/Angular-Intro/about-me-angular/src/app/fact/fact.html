@@ -1,0 +1,14 @@
+<!-- <tr class="truth">
+    <th>1st</th>
+    <td>I've competed for the US national team for karate in multiple internation tournaments</td>
+</tr> -->
+
+<!-- Instead of hard coding our facts, I want to use a component and dynamically render them no matter how
+ many there are -->
+<tr [class]="isTrue() ? 'truth' : 'lie'">
+    <!-- This is called String Interpolation, basically using a variable value on the screen
+    This is part of ONE-WAY DATA BINDING 
+    -->
+    <th>{{label()}}</th>
+    <td>{{text()}}</td>
+</tr>

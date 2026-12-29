@@ -2,7 +2,8 @@
 <main>
     <h3>Two Truths and a Lie</h3>
 
-    <table>
+    <!-- Original way we did this, but we should use a COMPONENT for repeated info -->
+    <!-- <table>
         <tr class="truth">
             <th>1st</th>
             <td>I've competed for the US national team for karate in multiple internation tournaments</td>
@@ -15,5 +16,31 @@
             <th>3rd</th>
             <td>I saw Avengers Doomsday and did not like it</td>
         </tr>
+    </table> -->
+
+    <!-- <table> -->
+        <!-- This is called Attribute binding, we're binding a property on the HTML/Component with some 
+         form of TS expression. We can also do this to control the class in the fact component-->
+        <!-- <app-fact [label]="facts[0].label" [text]="facts[0].text" [isTrue]="facts[0].isTrue"/>
+        <app-fact [label]="facts[1].label" [text]="facts[1].text" [isTrue]="facts[1].isTrue"/>
+        <app-fact [label]="facts[2].label" [text]="facts[2].text" [isTrue]="facts[2].isTrue"/>
+    </table> -->
+
+    <!-- One final time using the for structural directive
+    At this point, we're still copying and pasting, goal is to remove that so let's add in a block that renders
+    the right amount of values no matter how many there are 
+
+    ngFor or @for is a structural directive (it affects the structure of what is rendered on the page) and dynamically
+    renders the right about of facts
+    -->
+    <table>
+        @for (fact of facts; track fact.label) {
+            <app-fact [label]="fact.label" [text]="fact.text" [isTrue]="fact.isTrue"/>
+        } 
     </table>
+
+    <!-- <table>
+        Old version 
+        <app-fact *ngFor="let fact of facts" [label]="fact.label" [text]="fact.text" [isTrue]="fact.isTrue"/>
+    </table> -->
 </main>
