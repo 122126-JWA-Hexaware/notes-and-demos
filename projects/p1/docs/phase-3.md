@@ -4,7 +4,7 @@
 The goal of this phase is to build a robust, secure REST API. This phase focuses on the "engine" of the application: data persistence, business logic, and security. The backend must be fully functional and testable via tools like Postman or cURL. Frontend development can happen in parallel once the API contract is agreed upon.
 
 ## Checkpoints
-- [ ] **Project Scaffolding:** Initialize Gradle, Spring Boot, and database (SQLite or PostgreSQL) configuration.
+- [ ] **Project Scaffolding:** Initialize Gradle, Spring Boot, and database (PostgreSQL) configuration.
 - [ ] **Data Layer:** Implement Spring Data JPA repositories and entity mappings.
 - [ ] **Security Implementation:** Build the authentication and authorization logic
 - [ ] **Business Logic:** Develop required CRUD services for all entities.

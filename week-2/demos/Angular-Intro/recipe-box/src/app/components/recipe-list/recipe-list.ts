@@ -1,53 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Recipe } from '../../models/recipe';
+import { RecipeService } from '../../services/recipe-service';
+import { RecipeCard } from '../recipe-card/recipe-card';
 
 @Component({
-  imports: [],
+  imports: [RecipeCard],
   selector: 'app-recipe-list',
   styleUrl: './recipe-list.css',
   templateUrl: './recipe-list.html',
 })
 export class RecipeList {
 
-  // We'll add in a quick sample list of recipes to try and render before lunch
-  recipes: Recipe[] = [
-    {
-      id: 101,
-      title: 'Grilled Salmon',
-      description: 'Nice filet of grilled salmon',
-      servings: 1,
-      favorite: false,
-      createdAt: '2026-12-29T11:55:00Z',
-      ingredients: [
-        {
-          id: 1,
-          name: 'Salmon Filet',
-          unit: 'oz',
-          quantity: '5.5'
-        }
-      ]
-    },
-    {
-      id: 102,
-      title: 'Butter Toast',
-      description: 'The ol classic bread and butter',
-      servings: 2,
-      favorite: true,
-      createdAt: '2026-12-29T11:57:00Z',
-      ingredients: [
-        {
-          id: 2,
-          name: 'Bread',
-          unit: 'Slice',
-          quantity: '2'
-        },
-        {
-          id: 3,
-          name: 'Butter',
-          unit: 'Tbsp',
-          quantity: '1'
-        },
-      ]
-    }
-  ]
+  // To get our RecipeService inside of our component we will inject it using dependency injection
+  private readonly recipeService = inject(RecipeService)
+  // Angular will spin up and provide a RecipeService object for us to use
+  readonly recipes = this.recipeService.recipes
+
+  // We need some function to help with removal, this will be called when a 'removed' event comes in
+  remove(id: number): void{
+    console.log("Received event to removed id " + id + ". Now to call the recipe service")
+    this.recipeService.remove(id)
+  }
 }

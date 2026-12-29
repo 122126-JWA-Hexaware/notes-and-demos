@@ -4,7 +4,7 @@
 The goal of this phase is architectural and interface planning. The team must define the data flow, security protocols, and user interface layouts. Successful completion of this phase ensures that the Backend and Frontend teams can work in parallel without integration conflicts.
 
 ## Checkpoints
-- [ ] **System Architecture:** Document the data flow (Angular $\rightarrow$ Spring Boot $\rightarrow$ SQLite or PostgreSQL).
+- [ ] **System Architecture:** Document the data flow (Angular $\rightarrow$ Spring Boot $\rightarrow$ PostgreSQL).
 - [ ] **Security Planning:** Familiarize yourself with JJWT
 - [ ] **UI Wireframing:** Map out the interface for authentication and task management.
 - [ ] **Component Design:** Loosely define the Angular component hierarchy and service structure.

@@ -1,5 +1,9 @@
-<ol>
-    @for (recipe of recipes; track recipe.id){
-        <li>Title: {{recipe.title}}</li>
-    }
-</ol>
+<h1>My Recipes</h1>
+
+
+@for (recipe of recipes(); track recipe.id){
+    <!-- The line below says assign the recipe from this value in the loop to the recipe input property
+     on the card -->
+    <app-recipe-card [recipe]="recipe" (removed)="remove($event)"/>
+}
+

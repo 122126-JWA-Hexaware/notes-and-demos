@@ -1,0 +1,23 @@
+<div class="card">
+    <div>
+        <!-- Recipe Info -->
+         <h3>{{ recipe().title }}</h3>
+         <!-- Created at give us a timestamp on when the recipe was created but it's not user friendly to 
+          read, so let's add in a DatePipe to allow us to read it properly. Pipes are used to transform data, there
+          are a lot of built in ones for upper, lower, currency, dates, percentages, etc, we'll use the date one-->
+         <p>{{ recipe().description }} -- Added at {{ recipe().createdAt | date:'mediumDate'}}</p>
+    </div>
+    <div>
+        <!-- Options (buttons) -->
+         <!-- Third type of One-Way Data Binding
+        [...] -> Property Binding -> Used to set a value
+        {{ ... }} -> Used for Displaying a Value
+        (....) -> used for binding a function to an event
+
+        We are going to make a call to the recipe list component which will call the service and remove the recipe
+        Why the middleman? Because recipelist is rendering this component and best practice is to go to the rendering 
+        component before altering data. I need a way to tell the recipe list component to delete this recipe
+         -->
+         <button (click)="removed.emit(recipe().id)">Delete</button>
+    </div>
+</div>

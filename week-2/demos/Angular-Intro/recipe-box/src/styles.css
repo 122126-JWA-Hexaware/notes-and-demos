@@ -1,1 +1,3 @@
 /* You can add global styles to this file, and also import other style files */
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 16px; }
+input, button { padding: 6px 10px; margin: 2px; }

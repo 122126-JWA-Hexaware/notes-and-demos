@@ -8,7 +8,7 @@ Build a full-stack, secure Todo Management application. You will move from initi
 | :--- | :--- |
 | **Frontend** | Angular |
 | **Backend** | Java (Spring Boot, Web, Data JPA) |
-| **Database** | SQLite (default) or PostgreSQL (you're responsible for your own setup) |
+| **Database** | PostgreSQL |
 | **Build/Tools** | Gradle, Git, GitHub |
 
 ## User Stories (The "What")
@@ -44,3 +44,14 @@ To ensure professional delivery, all teams must adhere to:
     - atomic commits
     - Utilizing GitHub Issues and Projects to organize and track work
 *   **Success Criteria:** Alignment with design, effective Git collaboration, and application reliability.
+
+## Groups
+| Group | Member 1 | Member 2  | Member 3 |
+|-------|----------|-----------|----------|
+| 1     | Shane    | Juan      | Noam     |
+| 2     | Martin   | Jack      |          |
+| 3     | Essence  | Jacob     |          |
+| 4     | Osamah   | Ethan     |          |
+| 5     | Nick     | Nathan    |          |
+| 6     | Angel    | Mariel    |          |
+| 7     | Mohamed  | Siddh     |          |
