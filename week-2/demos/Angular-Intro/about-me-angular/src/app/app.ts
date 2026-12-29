@@ -4,9 +4,10 @@ import { Header } from './header/header';
 import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
 import { Home } from './home/home';
+import { Ttaal } from './ttaal/ttaal';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, Navbar, Home],
+  imports: [RouterOutlet, Header, Footer, Navbar, Home, Ttaal],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
