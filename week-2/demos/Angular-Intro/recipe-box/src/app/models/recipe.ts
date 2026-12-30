@@ -2,19 +2,31 @@
 // This will be used whenever I need a recipe or if I return recipe information from the API, I'll need
 // this to enforce type safety
 
-export interface Ingredient{
-    id: number,
-    name: string,
-    unit: string,
-    quantity: string
-}
+// export interface Ingredient{
+//     id: number,
+//     name: string,
+//     unit: string,
+//     quantity: string
+// }
 
+// Removing the Ingredient and favorite sections for simplicity
 export interface Recipe {
     id: number,
     title: string,
     description: string,
     servings: number,
-    favorite: boolean,
     createdAt: string,
-    ingredients: Ingredient[]
+}
+
+// This will be used in a POST request to send the info required to build a new recipe object
+export interface NewRecipe {
+    title: string,
+    description: string,
+    servings: string
+}
+
+// Logging the response from the server whenever we log in with a username and password
+export interface LoginResponse {
+    token: string,
+    username: string
 }
