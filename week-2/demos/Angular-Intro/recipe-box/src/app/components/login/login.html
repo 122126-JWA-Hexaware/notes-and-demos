@@ -1,1 +1,26 @@
-<p>login works!</p>
+
+<!-- Since this is happening inside a form, we put the event on the form itself and this will be an ngSubmit event -->
+<form (ngSubmit)="login()">
+    <!-- Before we had binded a value from the TS side to the html side with one-way data binding
+    [...] -> property binding -> use ts to set some property value
+    (...) -> event binding -> binding an event to a TS function or TS logic
+    {{ ... }} -> string interpolation -> binding a TS value and presenting it
+     
+    Here we're doing something different, we want the user to affect the TS side from the HTML
+    (i.e. user types in the form and it updates the HTML)
+    Two-Way data binding since the user is sending data from HTML to TS variable and that TS variable
+    is used to render the info on the screen
+    [(ngModel)] -> Combination of event binding and property binding
+
+    Using this, we need to link up these inputs with TS variables
+    -->
+    <input name="username" placeholder="Username" [(ngModel)]="username"/>
+    <input name="password" type="password" placeholder="Password" [(ngModel)]="password" />
+    <button type="submit">Log In</button>
+</form>
+
+<!-- Conditional rendering to only show the error message in the event it's not blank -->
+@if (error()) {
+    <p style="color: crimson;">{{ error() }}</p>
+}
+
