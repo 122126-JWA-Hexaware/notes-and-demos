@@ -22,7 +22,7 @@ export interface Recipe {
 export interface NewRecipe {
     title: string,
     description: string,
-    servings: string
+    servings: number
 }
 
 // Logging the response from the server whenever we log in with a username and password

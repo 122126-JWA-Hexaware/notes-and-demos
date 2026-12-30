@@ -1,0 +1,7 @@
+<!-- This setup is going to fillow exactly what we did in the login form -->
+ <form (submit)="submit()">
+    <input name="title" placeholder="Title" [(ngModel)]="title" />
+    <input name="description" placeholder="Description" [(ngModel)]="description" />
+    <input name="servings" type="number" min="1" [(ngModel)]="servings" />
+    <button type="submit">Add recipe</button>
+ </form>

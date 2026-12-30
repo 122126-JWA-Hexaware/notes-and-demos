@@ -1,9 +1,12 @@
 <h1>My Recipes</h1>
 
+<app-recipe-form (added)="add($event)" />
 
 @for (recipe of recipes(); track recipe.id){
     <!-- The line below says assign the recipe from this value in the loop to the recipe input property
      on the card -->
     <app-recipe-card [recipe]="recipe" (removed)="remove($event)"/>
+} @empty {
+    <p>No recipes yet</p>
 }
 
